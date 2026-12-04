@@ -145,11 +145,36 @@ import CTASection from '../components/CTASection.astro';
             >
               Watch the talk &rarr;
             </a>
-            <p class="text-sm text-slate-600 mt-6">
-              I speak on AI strategy, evals, and responsible AI. <a href="/contact" class="text-sunbeam-600 hover:text-sunbeam-700 font-semibold">Get in touch</a> about your event.
-            </p>
           </div>
         </div>
+
+        <h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wide mt-12 mb-4">Talks and Podcasts</h3>
+        <ul class="divide-y divide-slate-200 border-y border-slate-200">
+          {[
+            { date: 'Aug 2026', title: 'Building Confidence in Probabilistic Systems', event: 'Maintainable Software Podcast', href: 'https://maintainable.fm/episodes/diana-pfeil-building-confidence-in-probabilistic-systems' },
+            { date: 'Sep 2023', title: 'Panel: Identifying and Detecting AI-Generated Content', event: 'Copyright and Technology Conference, New York', href: 'https://copyrightsociety.org/events/copyright-tech-2023/' },
+            { date: 'Mar 2019', title: 'Data Ethics: But What Could Go Wrong?', event: 'Google Developer Group Boulder' },
+            { date: 'May 2016', title: 'Panel: Our Strained Aviation System’s Capacity and Design', event: 'Future Tense (New America), Washington, DC', href: 'https://www.newamerica.org/future-tense/events/why-does-it-still-take-5-hours-to-fly-cross-country/' },
+          ].map(({ date, title, event, href }) => (
+            <li class="py-4 grid sm:grid-cols-[6rem_1fr] gap-1 sm:gap-6">
+              <span class="text-sm text-slate-500">{date}</span>
+              <div>
+                {href ? (
+                  <a href={href} target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-900 hover:text-sunbeam-600 transition-colors">
+                    {title} <span class="text-sunbeam-600 text-sm">&rarr;</span>
+                  </a>
+                ) : (
+                  <span class="font-semibold text-slate-900">{title}</span>
+                )}
+                <p class="text-sm text-slate-600">{event}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <p class="text-sm text-slate-600 mt-6">
+          I speak on AI strategy, evals, data ethics, and responsible AI. <a href="/contact" class="text-sunbeam-600 hover:text-sunbeam-700 font-semibold">Get in touch</a> about your event.
+        </p>
       </div>
     </div>
   </section>
