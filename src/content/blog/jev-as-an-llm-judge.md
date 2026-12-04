@@ -4,6 +4,10 @@ description: "On one judge I was tuning, Jev roughly tied gpt-5-mini at 1/50th t
 date: 2026-09-29
 tags: ["AI", "LLM", "evals"]
 draft: false
+highlight: true
+highlightKicker: "Evals in practice"
+highlightExcerpt: "Jev roughly tied gpt-5-mini as an LLM judge at 1/50th the cost. It still needs a threshold and labeled data."
+highlightRank: 3
 ---
 
 Since I do a lot of work with AI evals, I've been testing Jev as an LLM judge, and I'm now considering where to swap it in across various projects.

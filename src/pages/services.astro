@@ -4,28 +4,79 @@ import CTASection from '../components/CTASection.astro';
 import Testimonials from '../components/Testimonials.astro';
 ---
 
-<BaseLayout title="Services | Sunbeam Consulting" description="AI strategy and fractional leadership for startups. Fractional Head of AI, AI Strategy Sprint, and Executive Coaching offerings.">
+<BaseLayout title="Services | Sunbeam Consulting" description="AI evals, fractional AI leadership, and executive coaching for startups. Agent Evals Sprint, Fractional Head of AI, and Executive Coaching offerings.">
   <section class="py-16 md:py-24">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">How I Help</h1>
       <p class="text-lg text-slate-600 max-w-2xl leading-relaxed mb-12">
-        I help startup leaders shape, prioritize, and execute their AI strategy.
-        Three focused offerings, depending on where you are.
+        I help startup teams build AI they can trust, and help their leaders shape,
+        prioritize, and execute their AI strategy. Three focused offerings, depending
+        on where you are.
       </p>
 
       <!-- A bit about me -->
       <p class="text-slate-600 leading-relaxed border-l-4 border-sunbeam-300 pl-4 mb-16 max-w-3xl">
         <strong class="text-slate-900">A bit about me.</strong> 20+ years in ML, PhD from
         MIT, 2x startup CTO. I've shipped AI in travel, digital rights, fintech, health,
-        and insurance, and lived every failure mode along the way.
-        <a href="/about" class="text-sunbeam-600 hover:text-sunbeam-700 font-semibold whitespace-nowrap">More about how I got here &rarr;</a>
+        and insurance, and lived every failure mode along the way. <a href="/about" class="text-sunbeam-600 hover:text-sunbeam-700 font-semibold whitespace-nowrap">More about how I got here &rarr;</a>
       </p>
 
-      <!-- Fractional Head of AI -->
+      <!-- Agent Evals Sprint -->
+      <div id="ai-evals" class="mb-20 scroll-mt-24">
+        <div class="flex items-start gap-4 mb-6">
+          <div class="w-3 h-3 rounded-full bg-sunbeam-400 mt-2 shrink-0"></div>
+          <h2 class="text-3xl font-bold text-slate-900">Agent Evals Sprint</h2>
+        </div>
+        <p class="text-sunbeam-700 font-semibold text-lg mb-6">4-6 weeks</p>
+
+        <p class="text-slate-700 mb-6 leading-relaxed">
+          I help teams building agents get them working reliably. Most get stuck at
+          the same point: checking by "vibes" stops working, and a subtle change to a
+          prompt or tool quietly breaks something else. I work alongside your team to
+          find where your agent fails, fix what matters most, and set up evaluations
+          so you can keep improving it quickly without regressions.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-8 mb-8">
+          <div>
+            <h3 class="font-semibold text-slate-900 mb-3">Deliverables</h3>
+            <ul class="space-y-2 text-slate-600 text-sm">
+              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">✓</span> Failure-mode inventory: how your agent fails, and how often</li>
+              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">✓</span> Baseline scorecard for accuracy, cost, and latency</li>
+              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">✓</span> Eval suite in CI (fast code checks plus calibrated LLM judges) that catches regressions</li>
+              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">✓</span> Prioritized roadmap of which failures to fix first</li>
+              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">✓</span> Your team trained to run Analyze → Measure → Improve on every change, so that updating your agent becomes very fast</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold text-slate-900 mb-3">Best For</h3>
+            <ul class="space-y-2 text-slate-600 text-sm">
+              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">→</span> Teams with an agent or LLM feature in production, or close to it</li>
+              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">→</span> Products where a confidently wrong answer is costly</li>
+              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">→</span> Teams where every prompt fix feels like it might break something else</li>
+              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">→</span> LLM costs creeping up as prompts get longer and crazier</li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="border-l-4 border-sunbeam-300 pl-4 mb-8 max-w-3xl">
+          <blockquote class="text-slate-700 italic">
+            &ldquo;She set up our evaluation infrastructure, helped us think clearly about RAG,
+            and coached our engineer through to a successful POC.&rdquo;
+          </blockquote>
+          <figcaption class="text-sm text-slate-500 mt-2">Matt, CEO, Masterpoint</figcaption>
+        </figure>
+
+        <a href="/contact" class="inline-block bg-sunbeam-400 hover:bg-sunbeam-500 text-slate-900 font-semibold px-6 py-3 rounded-lg transition-colors">
+          Talk About Evals
+        </a>
+      </div>
+
+      <!-- Fractional Head of AI / AI Advisory -->
       <div id="fractional-head-of-ai" class="mb-20 scroll-mt-24">
         <div class="flex items-start gap-4 mb-6">
           <div class="w-3 h-3 rounded-full bg-sunbeam-400 mt-2 shrink-0"></div>
-          <h2 class="text-3xl font-bold text-slate-900">Fractional Head of AI</h2>
+          <h2 class="text-3xl font-bold text-slate-900">Fractional Head of AI / AI Advisory</h2>
         </div>
         <p class="text-slate-700 mb-6 leading-relaxed">
           AI leadership without the full-time hire. I shape and prioritize your AI
@@ -38,7 +89,7 @@ import Testimonials from '../components/Testimonials.astro';
             <h3 class="font-semibold text-slate-900 mb-3">What's Included</h3>
             <ul class="space-y-2 text-slate-600 text-sm">
               <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">✓</span> AI/ML strategy, roadmap, and architecture design</li>
-              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">✓</span> Hands-on guidance for building ML or GenAI-powered applications (agents, evals, prompt design)</li>
+              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">✓</span> Hands-on guidance for building ML or GenAI-powered applications (agents, RAG, prompt design)</li>
               <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">✓</span> Translating the latest ML & AI research into what matters for your team</li>
               <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">✓</span> Team coaching and unblocking</li>
               <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">✓</span> Board and investor prep</li>
@@ -59,47 +110,6 @@ import Testimonials from '../components/Testimonials.astro';
 
         <a href="/contact" class="inline-block bg-sunbeam-400 hover:bg-sunbeam-500 text-slate-900 font-semibold px-6 py-3 rounded-lg transition-colors">
           Discuss This Option
-        </a>
-      </div>
-
-      <!-- AI Strategy Sprint -->
-      <div id="ai-strategy-sprint" class="mb-20 scroll-mt-24">
-        <div class="flex items-start gap-4 mb-6">
-          <div class="w-3 h-3 rounded-full bg-sunbeam-400 mt-2 shrink-0"></div>
-          <h2 class="text-3xl font-bold text-slate-900">AI Strategy Sprint</h2>
-        </div>
-        <p class="text-sunbeam-700 font-semibold text-lg mb-6">5 weeks</p>
-
-        <p class="text-slate-700 mb-6 leading-relaxed">
-          5 weeks to a clear AI strategy. Stakeholder discovery, competitive review,
-          and a written strategy document your board and team
-          can rally behind.
-        </p>
-
-        <div class="grid sm:grid-cols-2 gap-8 mb-8">
-          <div>
-            <h3 class="font-semibold text-slate-900 mb-3">Deliverables</h3>
-            <ul class="space-y-2 text-slate-600 text-sm">
-              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">✓</span> Written AI Strategy Document</li>
-              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">✓</span> AI opportunity assessment</li>
-              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">✓</span> Roadmap of product enhancements and new bets</li>
-              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">✓</span> Decision-making framework for evaluating AI opportunities</li>
-              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">✓</span> Board and investor-ready narrative</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="font-semibold text-slate-900 mb-3">Best For</h3>
-            <ul class="space-y-2 text-slate-600 text-sm">
-              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">→</span> Teams that need clarity before committing</li>
-              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">→</span> Founders prepping for a fundraise</li>
-              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">→</span> Companies exploring AI for the first time</li>
-              <li class="flex items-start gap-2"><span class="text-sunbeam-500 mt-0.5">→</span> Boards asking "what's our AI strategy?"</li>
-            </ul>
-          </div>
-        </div>
-
-        <a href="/contact" class="inline-block bg-sunbeam-400 hover:bg-sunbeam-500 text-slate-900 font-semibold px-6 py-3 rounded-lg transition-colors">
-          Book a Sprint
         </a>
       </div>
 
@@ -163,15 +173,15 @@ import Testimonials from '../components/Testimonials.astro';
           </div>
           <div>
             <h3 class="font-semibold text-slate-900 mb-2">Do you write code?</h3>
-            <p class="text-slate-600">Sometimes, but that's not the primary value. I focus on strategy, direction, and making sure your team is building the right thing in the right way. When needed, I can get hands-on with architecture and technical decisions.</p>
+            <p class="text-slate-600">For evals, yes. I build the eval suite, tracing, and judges alongside your engineers, so your team owns it when we're done. In fractional and coaching work, I focus on strategy, direction, and making sure your team is building the right thing in the right way, and get hands-on with architecture and technical decisions when needed.</p>
           </div>
           <div>
             <h3 class="font-semibold text-slate-900 mb-2">How do we get started?</h3>
             <p class="text-slate-600">Book an intro call. We'll talk about where you are, what you're trying to accomplish, and whether there's a fit. No pitch, just a conversation.</p>
           </div>
           <div>
-            <h3 class="font-semibold text-slate-900 mb-2">Can we start with a Sprint and then move to Fractional?</h3>
-            <p class="text-slate-600">Absolutely. Many clients start with a Sprint to get clarity, then continue with fractional engagement for execution. It's a natural progression.</p>
+            <h3 class="font-semibold text-slate-900 mb-2">Can we start with Evals and then move to Fractional?</h3>
+            <p class="text-slate-600">Absolutely. The Agent Evals Sprint tells you how your agent fails and what to fix first. A fractional engagement is a natural next step for working through that roadmap together.</p>
           </div>
         </div>
       </div>
