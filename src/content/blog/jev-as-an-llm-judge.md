@@ -6,6 +6,8 @@ tags: ["AI", "LLM", "evals"]
 draft: false
 highlight: true
 highlightKicker: "Evals in practice"
+highlightImage: "/images/blog/2026-jev-judge-cost.png"
+highlightImageAlt: "Bar chart of LLM judge cost per 1,000 traces: Jev $0.05 at 78% accuracy, gpt-4o-mini $0.28 at 53%, gpt-5-mini $2.54 at 72%"
 highlightExcerpt: "Jev roughly tied gpt-5-mini as an LLM judge at 1/50th the cost. It still needs a threshold and labeled data."
 highlightRank: 3
 ---
