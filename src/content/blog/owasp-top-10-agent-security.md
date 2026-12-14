@@ -16,3 +16,5 @@ Then run a large set of these scenarios against your agent in a test environment
 Those findings are great candidate scenarios for your eval suite. You can also keep a separate security eval suite and re-run when your prompts or tools change.
 
 This process is actually quite straightforward for teams, especially with some guidance the first time. You end up with a list of attacks that worked against your agent, and tests that keep them fixed.
+
+![Cheat sheet: security testing your agent with the OWASP Top 10 for Agentic Applications. Step 1: start with the ten attack categories. Step 2: list scenarios for each category. Step 3: red team your agent in a test environment. Step 4: turn the findings into evals.](/images/blog/2026-owasp-agent-security-cheat-sheet.png)
