@@ -1,7 +1,7 @@
 ---
 title: "Assessing your agent's security with the OWASP Top 10"
 description: "How I use the OWASP Top 10 for Agentic Applications: list attack scenarios for each category, red team your agent with them, and turn the findings into evals."
-date: 2026-10-29
+date: 2026-10-22
 tags: ["AI", "LLM", "evals", "security"]
 ---
 
