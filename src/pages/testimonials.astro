@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTASection from '../components/CTASection.astro';
+import { testimonials } from '../lib/testimonials';
+
+const [featured, ...rest] = testimonials;
+---
+
+<BaseLayout title="Testimonials | Sunbeam Consulting" description="What founders and technical leaders say about working with Diana Pfeil on agent evals, AI strategy, fractional AI leadership, and executive coaching.">
+  <section class="py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">What Clients Say</h1>
+      <p class="text-lg text-slate-600 max-w-2xl leading-relaxed mb-12">
+        Founders and technical leaders I've worked with.
+      </p>
+
+      <div class="bg-white rounded-xl p-8 md:p-10 shadow-sm border border-slate-100 border-l-4 border-l-sunbeam-300 mb-8">
+        <blockquote class="text-slate-700 leading-relaxed space-y-4 mb-6">
+          {featured.quote.map((p, i) => (
+            <p>
+              {i === 0 && <Fragment>&ldquo;</Fragment>}{p}{i === featured.quote.length - 1 && <Fragment>&rdquo;</Fragment>}
+            </p>
+          ))}
+        </blockquote>
+        <p class="font-semibold text-slate-900">{featured.name}</p>
+        <p class="text-sm text-slate-500">{featured.title}</p>
+      </div>
+
+      <div class="md:columns-2 gap-8">
+        {rest.map((t) => (
+          <div class="bg-white rounded-xl p-8 shadow-sm border border-slate-100 mb-8 break-inside-avoid">
+            <blockquote class="text-slate-700 leading-relaxed space-y-4 mb-6">
+              {t.quote.map((p, i) => (
+                <p>
+                  {i === 0 && <Fragment>&ldquo;</Fragment>}{p}{i === t.quote.length - 1 && <Fragment>&rdquo;</Fragment>}
+                </p>
+              ))}
+            </blockquote>
+            <p class="font-semibold text-slate-900">{t.name}</p>
+            <p class="text-sm text-slate-500">{t.title}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

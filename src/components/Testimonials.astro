@@ -1,36 +1,13 @@
 ---
-const testimonials = [
-  {
-    quote: "What I valued most about Diana was having an experienced person to sanity-check our AI and ML plans, processes, and strategy. She gave us a clear-eyed read on what was working and what needed to change to get to a successful outcome. She worked closely with multiple teams to raise the execution bar, helped us plan and make several ML hires, and set the team up to keep shipping after she rolled off.",
-    name: "TJ",
-    title: "CTO, Babylist",
-  },
-  {
-    quote: "Diana was a trusted advisor on a generative AI project where our team didn't yet have deep experience in the space. She set up our evaluation infrastructure, helped us think clearly about RAG, and coached our engineer through to a successful POC.",
-    name: "Matt",
-    title: "CEO, Masterpoint",
-  },
-  {
-    quote: "I trust Diana as an advisor on the most difficult technical problems I encounter. She's a rare triple threat in terms of: the fundamentals and mental horsepower of a researcher, the pragmatic craft of a consummate engineer, and expert communication with a high content-to-word ratio.",
-    name: "Gautam",
-    title: "Co-Founder and CTO",
-  },
-  {
-    quote: "Diana's empathetic approach to coaching made Diana a partner who helped me to be a confident leader by understanding and resolving technical, people and self-made blockers. Her understanding of management and technical skills helped us to navigate all types of challenges together.",
-    name: "Balazs",
-    title: "Head of Engineering @ Superlinked",
-  },
-  {
-    quote: "Diana's biggest impact was introducing me to two mental models: One that I use daily to make high-stakes decisions, and the second that has helped me run a tighter execution cycle with my team. She stands out in her ability to introduce frameworks that dovetail with the context presented to her rather than merely cargo-cult or anchor to her past experience.",
-    name: "Kao",
-    title: "CTO, Coverbase",
-  },
-  {
-    quote: "Diana (Dr. Pfeil) is one of those people in my career who has consistently brought wisdom literally every time I've talked to her. If you're working in AI or ML, building an agent, running classifications, or working with data in any way, you will only do yourself a service by listening to what she has to say.",
-    name: "Keith Nordstrom, PhD",
-    title: "Director of AI and ML",
-  },
-];
+import { testimonials } from '../lib/testimonials';
+
+interface Props {
+  // Which three testimonials to show, by id, in order.
+  ids?: string[];
+}
+
+const { ids = ['stefan', 'tj', 'kao'] } = Astro.props;
+const shown = ids.map((id) => testimonials.find((t) => t.id === id)).filter((t) => t !== undefined);
 ---
 
 <section class="pt-12 md:pt-16 pb-16 md:pb-20 bg-white">
@@ -39,18 +16,23 @@ const testimonials = [
     <p class="text-lg text-slate-600 text-center max-w-2xl mx-auto mb-12">
       Founders and technical leaders I've worked with.
     </p>
-    <div class="grid md:grid-cols-2 gap-8">
-      {testimonials.map((t) => (
-        <div class="bg-white rounded-xl p-8 shadow-sm border border-slate-100">
-          <blockquote class="text-slate-700 leading-relaxed mb-6">
-            &ldquo;{t.quote}&rdquo;
+    <div class="grid md:grid-cols-3 gap-10 items-start">
+      {shown.map((t) => (
+        <figure class="border-l-4 border-sunbeam-300 pl-5">
+          <blockquote class="text-slate-700 italic leading-relaxed">
+            &ldquo;{t.excerpt}&rdquo;
           </blockquote>
-          <div>
+          <figcaption class="mt-4">
             <p class="font-semibold text-slate-900">{t.name}</p>
             <p class="text-sm text-slate-500">{t.title}</p>
-          </div>
-        </div>
+          </figcaption>
+        </figure>
       ))}
+    </div>
+    <div class="text-center mt-10">
+      <a href="/testimonials" class="text-sunbeam-600 hover:text-sunbeam-700 font-semibold">
+        Read all testimonials &rarr;
+      </a>
     </div>
   </div>
 </section>

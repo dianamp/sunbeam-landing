@@ -17,7 +17,7 @@ There is no test suite, linter, or formatter configured. Validation is `npm run 
 
 Static marketing site for Sunbeam Consulting. Astro v6 + Tailwind v4 + MDX, deployed to GitHub Pages.
 
-**Routing.** File-based via `src/pages/`. Top-level pages: `index`, `about`, `services`, `contact`. Blog lives at `src/pages/blog/index.astro` (listing) and `src/pages/blog/[...slug].astro` (dynamic post route, uses `getStaticPaths` over the `blog` collection).
+**Routing.** File-based via `src/pages/`. Top-level pages: `index`, `about`, `services`, `contact`, `testimonials` (not in the nav: linked from the home and services pull-quotes and the footer). Testimonial text lives in `src/lib/testimonials.ts`: full quotes for `/testimonials`, plus a short `excerpt` each for the three pull-quotes `Testimonials.astro` shows. Blog lives at `src/pages/blog/index.astro` (listing) and `src/pages/blog/[...slug].astro` (dynamic post route, uses `getStaticPaths` over the `blog` collection).
 
 **Content collection.** Blog posts are Markdown in `src/content/blog/*.md`, loaded via the glob loader in `src/content.config.ts`. Schema enforces `title`, `description`, `date`, `tags[]`, `draft`. Adding a post = drop a `.md` file with valid frontmatter; the dynamic route picks it up automatically. Slug = filename. `[...slug].astro` does not currently filter `draft: true`, so draft posts render if you build.
 
