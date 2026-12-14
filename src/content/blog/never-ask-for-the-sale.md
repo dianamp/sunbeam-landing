@@ -3,6 +3,7 @@ title: "Passionate ambivalence: hosting Sue Heilbronner on Never Ask for the Sal
 description: "My product book club and a few founders crowded into my living room for a talk with Sue Heilbronner about selling without the hard sell, limiting beliefs, and distilling your essence into 30 seconds."
 date: 2026-04-23
 tags: ["leadership", "reading"]
+thumbnailPosition: "50% 30%"
 ---
 
 I'm still buzzing a little from hosting [Sue Heilbronner](https://www.linkedin.com/in/sueheilbronner/) for a talk about her new book, [Never Ask for the Sale](https://www.amazon.com/Never-Ask-Sale-Supercharge-Ambivalence-ebook/dp/B0DSBK8BP5/). My product book club plus some founders crowded into my living room for the evening.

@@ -8,6 +8,7 @@ highlightKicker: "Published research"
 highlightImage: "/images/blog/2026-postpartum-health-study.png"
 highlightImageAlt: "Title page of the JMIR Formative Research paper on early risk identification among postpartum women"
 highlightRank: 1
+thumbnailPosition: "50% 0%"
 ---
 
 Postpartum is a period when so many women struggle, and so few are being watched for risk or supported appropriately.

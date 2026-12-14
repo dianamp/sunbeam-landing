@@ -5,8 +5,8 @@ date: 2026-08-07
 tags: ["AI", "ML"]
 highlight: true
 highlightKicker: "Podcast guest"
-highlightImage: "/images/blog/2026-maintainable-podcast.jpeg"
-highlightImageAlt: "Quote card from the episode: It's not just about the code. The maintainability of software is also a function of the data, and also the model."
+highlightImage: "/images/blog/2026-maintainable-podcast-thumb.jpeg"
+highlightImageAlt: "Diana Pfeil, Founder at Sunbeam Consulting, from the Maintainable Software Podcast episode card"
 highlightExcerpt: "I joined Robby Russell to talk about maintaining AI and ML systems."
 highlightRank: 2
 ---

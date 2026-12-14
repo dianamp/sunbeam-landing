@@ -10,6 +10,11 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
 
+    // Blog listing thumbnail crop, as a CSS object-position value such as
+    // "50% 30%" (0% = top of the image, 100% = bottom). Optional: without it,
+    // wide images crop from the center and tall ones from the top.
+    thumbnailPosition: z.string().optional(),
+
     // Highlights band (see docs/blog-highlights-spec.md). All optional and
     // additive: a highlighted post still appears in the chronological grid
     // unchanged. Cross-field rules (image needs alt, unique ranks, pool size)

@@ -1,3 +1,5 @@
+import path from 'node:path';
+import sharp from 'sharp';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type BlogPost = CollectionEntry<'blog'>;
@@ -119,4 +121,44 @@ export async function getStripPosts(count = MAX_HIGHLIGHT_CARDS): Promise<StripE
 /** Total published posts, for the band's "3 of N posts" count. */
 export async function getPublishedCount(): Promise<number> {
   return (await getPublishedPosts()).length;
+}
+
+export interface PostThumbnail {
+  src: string;
+  alt: string;
+  /** Taller than wide. These crop from the top so a title or heading stays visible. */
+  portrait: boolean;
+  /** Per-post crop override from frontmatter (CSS object-position). */
+  position?: string;
+}
+
+async function isPortrait(src: string): Promise<boolean> {
+  try {
+    const { width = 0, height = 0 } = await sharp(path.join(process.cwd(), 'public', src)).metadata();
+    return height > width;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Card thumbnail for the blog listing: the highlight image if the post has one,
+ * otherwise the first image in the post body (Markdown or an <img> tag).
+ * Posts with no image return undefined and render as text-only cards.
+ */
+export async function postThumbnail(post: BlogPost): Promise<PostThumbnail | undefined> {
+  let found: { src: string; alt: string } | undefined;
+  if (post.data.highlightImage && post.data.highlightImageAlt) {
+    found = { src: post.data.highlightImage, alt: post.data.highlightImageAlt };
+  } else {
+    const body = post.body ?? '';
+    const md = body.match(/!\[([^\]]*)\]\((\/images\/[^)\s]+)\)/);
+    const html = body.match(/<img[^>]*\ssrc="(\/images\/[^"]+)"[^>]*>/);
+    const mdAt = md?.index ?? Infinity;
+    const htmlAt = html?.index ?? Infinity;
+    if (md && mdAt <= htmlAt) found = { src: md[2], alt: md[1] };
+    else if (html) found = { src: html[1], alt: html[0].match(/\salt="([^"]*)"/)?.[1] ?? '' };
+  }
+  if (!found) return undefined;
+  return { ...found, portrait: await isPortrait(found.src), position: post.data.thumbnailPosition };
 }

@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import BlogPostCard from '../../components/BlogPostCard.astro';
 import BlogHighlights from '../../components/BlogHighlights.astro';
 import { getCollection } from 'astro:content';
-import { getHighlights } from '../../lib/highlights';
+import { getHighlights, postThumbnail } from '../../lib/highlights';
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const sortedPosts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -11,6 +11,10 @@ const sortedPosts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.
 // Additive: highlighted posts also stay in the chronological grid below, in their
 // normal date position with no extra treatment.
 const highlights = await getHighlights();
+
+const thumbnails = new Map(
+  await Promise.all(sortedPosts.map(async (post) => [post.id, await postThumbnail(post)] as const))
+);
 ---
 
 <BaseLayout title="Blog | Sunbeam Consulting" description="AI strategy, evals, and building AI features that customers love.">
@@ -37,6 +41,7 @@ const highlights = await getHighlights();
               date={post.data.date}
               description={post.data.description}
               slug={post.id}
+              image={thumbnails.get(post.id)}
             />
           ))}
         </div>

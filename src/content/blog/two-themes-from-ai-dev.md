@@ -3,6 +3,7 @@ title: "Two themes from AI Dev"
 description: "My takeaways from the AI Dev Conference in San Francisco"
 date: 2026-05-28
 tags: ["AI"]
+thumbnailPosition: "50% 32%"
 ---
 
 Day 1 of AI Dev left me feeling inspired. The content quality was super high, I met a few new friends, and I wrote down a bunch of ideas I'm excited to explore.
