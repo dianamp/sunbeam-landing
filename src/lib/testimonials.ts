@@ -14,10 +14,10 @@ export const testimonials: Testimonial[] = [
   {
     id: 'stefan',
     name: 'Stefan Ramsbott',
-    title: 'Product Innovation Lead, a global humanitarian organization',
+    title: 'Product Innovation Lead, WCKLab (World Central Kitchen)',
     quote: [
-      "When Diana joined us, our agent was already being tested and in the hands of field staff. The raw, immediate feedback was that it wasn't earning their trust. It lost context mid-request, advanced tasks on the wrong input, and left people stuck in loops. We were patching failures one at a time with no sense of how many more were out there. It was early days, and it wasn't the core focus of our project at the time, but we needed help!",
-      'Diana gave us a clear inventory of the failure modes and an eval suite that measured what actually mattered. The evals led to the ultimate call...we needed a rewrite, not a patch. In the end it came down to trust. We needed the agent to behave reliably, every time, for people in intense disaster situations in the field. Diana was instrumental in determining that need and building efficiencies into the agentic process behind it. The new agent covers onboarding and the meal flow, passes 37 of 38 eval scenarios (the original passed 12), and runs at about 10% of the original\'s cost.',
+      "When Diana joined us, our SPARK agent was already being tested and in the hands of field staff. The raw, immediate feedback was that it wasn't earning their trust. It lost context mid-request, advanced tasks on the wrong input, and left people stuck in loops. We were patching failures one at a time with no sense of how many more were out there. It was early days, and it wasn't the core focus of our project at the time, but we needed help!",
+      'Diana gave us a clear inventory of the failure modes and an eval suite that measured what actually mattered. The evals led to the ultimate call...we needed a rewrite, not a patch. In the end it came down to trust. We needed the agent to behave reliably, every time, for people in intense disaster situations in the field for an organization like World Central Kitchen. Diana was instrumental in determining that need and building efficiencies into the agentic process behind it. The new agent covers onboarding and the meal flow, passes 37 of 38 eval scenarios (the original passed 12), and runs at about 10% of the original\'s cost.',
       "She was rigorous without slowing us down, and always led with candor and transparency when the answer wasn't what we wanted to hear. I'd recommend her to any team that has put an agent in front of real users and needs to know, not hope, that it's reliable.",
     ],
     excerpt:
